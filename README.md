@@ -40,13 +40,69 @@ O site permite ao usuário:
 
 ## Como rodar no XAMPP
 
-1. Copie a pasta `duelo-de-rota` para `C:\xampp\htdocs\`.
-2. Abra o **XAMPP Control Panel** e inicie o **Apache** (e o **MySQL**, a partir da Etapa 2).
-3. Acesse <http://localhost/duelo-de-rota/>.
-4. (Etapa 2 em diante) Em <http://localhost/phpmyadmin>, importe `database/schema.sql`.
+1. Instale o [XAMPP](https://www.apachefriends.org/) (PHP 8.2).
+2. Clone o repositório dentro do `htdocs`:
+
+   ```
+   git clone https://github.com/Vertuuu/duelo-de-rota.git C:\xampp\htdocs\duelo-de-rota
+   ```
+
+3. Abra o **XAMPP Control Panel** (`C:\xampp\xampp-control.exe`) e clique em **Start** no **Apache**
+   (e no **MySQL**, a partir da Etapa 2).
+4. Acesse <http://localhost/duelo-de-rota/>.
+5. (Etapa 2 em diante) Em <http://localhost/phpmyadmin>, importe `database/schema.sql`.
 
 Os links internos se ajustam sozinhos à subpasta do `htdocs` (constante `BASE_URL` em `includes/config.php`),
-então o projeto funciona mesmo se a pasta for renomeada.
+então o projeto funciona mesmo se a pasta for renomeada. As imagens de campeões e itens vêm do CDN da Riot,
+então é preciso estar conectado à internet para vê-las.
+
+**Problemas comuns**
+
+- *O Apache não fica verde no painel:* outro programa está usando a porta 80 (Skype, IIS, outro servidor).
+  Feche esse programa ou troque a porta em `C:\xampp\apache\conf\httpd.conf` (`Listen 80`).
+- *Abre a página do XAMPP em vez do site:* confira se o endereço termina em `/duelo-de-rota/`.
+- *Mudei o CSS e nada aconteceu:* salve o arquivo e recarregue a página. Os arquivos de `assets/` já levam
+  `?v=` com a data de modificação, então o navegador baixa a versão nova sozinho.
+
+## Como usar o site
+
+**Comparar dois campeões (a função principal)**
+
+1. Na Home, clique em **Comparar dois campeões**, ou use **Matchups** no menu.
+2. Se quiser, escolha a **rota** (Topo, Selva, Meio, Atirador ou Suporte). A lista mostra só os campeões daquela rota.
+3. Escolha **seu campeão** no quadro azul e o **oponente** no quadro vermelho. O retrato aparece ao escolher.
+4. Clique em **Ver comparativo**. A página mostra:
+   - a **taxa de vitória** do seu campeão contra o oponente, o número de partidas e a dificuldade da matchup;
+   - os **itens mais construídos** e os **itens com melhor taxa de vitória** naquele confronto;
+   - **dicas para a fase de rota**;
+   - as **habilidades e recargas** dos dois lado a lado.
+5. **Inverter os lados** mostra a mesma matchup do ponto de vista do oponente. **Trocar campeões** volta à seleção.
+
+Também dá para abrir um comparativo direto pelo endereço:
+`comparativo.php?campeao=Ahri&oponente=Zed&rota=meio` (use o id do campeão, como `LeeSin`).
+
+**Consultar um campeão**
+
+1. Em **Campeões**, filtre por **rota**, **classe** ou digite parte do **nome**.
+2. Clique no campeão para abrir o perfil: quem é, como jogar, habilidades completas com recarga por nível,
+   build padrão e as matchups em que ele **vai melhor** e **sofre mais**.
+3. Clique em uma dessas matchups para ir direto ao comparativo, ou em **Comparar com um oponente** para
+   abrir a seleção com o campeão já escolhido.
+
+**Ler os guias**
+
+Em **Guias**, clique em um artigo para ler. A Home mostra os três primeiros.
+
+**Falar com a equipe**
+
+Em **Sobre e contato**, preencha nome, telefone com DDD, e-mail e mensagem e clique em **Enviar mensagem**.
+Se algum campo estiver errado, ele fica marcado com a explicação. Nesta etapa a mensagem é só validada;
+a partir da Etapa 4 ela fica gravada no banco e aparece no painel.
+
+**Área restrita**
+
+O link **Área restrita** no rodapé leva ao login do painel (`admin/login.php`). Nesta etapa só o layout
+está pronto; o login com o banco chega na Etapa 2.
 
 ## Estrutura de pastas
 
