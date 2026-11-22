@@ -1,0 +1,30 @@
+/* Área administrativa: login (Etapa 1). O painel ganha estilos na Etapa 2. */
+
+.pagina-login {
+    min-height: 100vh;
+    background:
+        linear-gradient(105deg, rgba(63, 167, 214, .14) 0 50%, rgba(224, 80, 74, .12) 50% 100%),
+        var(--fundo);
+}
+
+.login {
+    min-height: 100vh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 24px;
+    padding: 32px 16px;
+}
+
+.login__caixa {
+    width: min(400px, 100%);
+    padding: 32px;
+    background: var(--painel);
+    border: 1px solid var(--linha);
+    border-top: 4px solid var(--ouro);
+    border-radius: var(--raio);
+}
+.login__caixa h1 { font-size: 2rem; margin-bottom: 4px; }
+.login__caixa .botao { justify-self: stretch; }
+
+.login__voltar { color: var(--texto-suave); }
