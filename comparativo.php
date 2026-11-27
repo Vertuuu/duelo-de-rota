@@ -30,6 +30,9 @@ require RAIZ . '/includes/header.php';
 <?php else: ?>
 
     <section class="placar" aria-label="Resultado da matchup">
+        <div class="placar__fundo placar__fundo--azul" style="--splash: url('<?= e(fundo_comparativo($azul['id'])) ?>')"></div>
+        <div class="placar__fundo placar__fundo--vermelho" style="--splash: url('<?= e(fundo_comparativo($vermelho['id'])) ?>')"></div>
+
         <div class="container placar__grade">
             <a class="placar__campeao placar__campeao--azul" href="<?= url('campeao.php?id=' . urlencode($azul['id'])) ?>">
                 <img src="<?= e(img_campeao($azul['id'])) ?>" alt="" width="96" height="96">

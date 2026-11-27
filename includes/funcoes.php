@@ -52,6 +52,16 @@ function img_splash(string $id): string
     return 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/' . rawurlencode($id) . '_0.jpg';
 }
 
+/**
+ * Arte de fundo de cada lado do placar no comparativo.
+ * Hoje é sempre a splash padrão do campeão. Na Etapa 4 passa a ser configurável
+ * pelo painel (lida do banco); como as páginas só chamam esta função, nada mais muda.
+ */
+function fundo_comparativo(string $idCampeao): string
+{
+    return img_splash($idCampeao);
+}
+
 function img_habilidade(string $arquivo): string
 {
     return DDRAGON_URL . '/spell/' . rawurlencode($arquivo);

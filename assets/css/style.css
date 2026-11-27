@@ -435,10 +435,38 @@ textarea:focus { border-color: var(--ouro); }
 /* ---------- Comparativo ---------- */
 
 .placar {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     padding: 48px 0 24px;
     background: linear-gradient(105deg, rgba(63, 167, 214, .18) 0 50%, rgba(224, 80, 74, .16) 50% 100%);
     border-bottom: 1px solid var(--linha);
 }
+
+/* Arte dos dois campeões atrás do placar, com a mesma diagonal da Home.
+   As camadas escuras por cima mantêm o número e os textos legíveis. */
+.placar__fundo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: var(--splash) center 22% / cover no-repeat;
+}
+.placar__fundo--azul { right: 45%; clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%); background-position: 65% 22%; }
+.placar__fundo--vermelho { left: 45%; clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%); background-position: 35% 22%; }
+.placar__fundo::after { content: ''; position: absolute; inset: 0; }
+.placar__fundo--azul::after { background: linear-gradient(90deg, rgba(15, 25, 35, .45), rgba(20, 70, 105, .7)); }
+.placar__fundo--vermelho::after { background: linear-gradient(270deg, rgba(15, 25, 35, .45), rgba(110, 25, 25, .7)); }
+.placar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse 38% 70% at 50% 45%, rgba(15, 25, 35, .78), rgba(15, 25, 35, 0) 100%),
+        linear-gradient(0deg, var(--fundo) 0, rgba(15, 25, 35, 0) 35%);
+}
+.placar__campeao span,
+.placar__taxa { text-shadow: 0 2px 12px rgba(0, 0, 0, .7); }
 
 .placar__grade {
     display: grid;
