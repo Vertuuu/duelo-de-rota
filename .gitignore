@@ -1,6 +1,6 @@
 # Fotos enviadas pelo painel (Etapa 3) — cada um tem as suas no próprio XAMPP
-uploads/*
-!uploads/.gitkeep
+uploads/usuarios/*
+!uploads/usuarios/.gitkeep
 
 # Configuração local do banco, se cada integrante usar uma senha diferente
 includes/config.local.php

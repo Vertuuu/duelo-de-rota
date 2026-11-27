@@ -1,0 +1,9 @@
+# Pasta de arquivos enviados pelo painel: só serve imagens e nunca executa PHP,
+# mesmo que alguém consiga enviar um arquivo com código.
+<FilesMatch "(?i)\.(php[0-9]?|phtml|phar|pl|py|cgi|sh)$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+Options -Indexes
