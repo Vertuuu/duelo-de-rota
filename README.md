@@ -30,7 +30,7 @@ O site permite ao usuário:
 | 5 | Perfil do campeão | `campeao.php?id=Ahri` | Habilidades completas, recargas, build padrão, melhores e piores matchups com link para o comparativo. |
 | 6 | Guias | `guias.php` e `guia.php?slug=...` | Lista de artigos de fundamentos e página de leitura de cada guia. |
 | 7 | Sobre e contato | `sobre.php` | Equipe, créditos das fontes e formulário de contato (nome, telefone, e-mail e mensagem). |
-| – | Login do painel | `admin/login.php` | Layout da tela de login (lógica na Etapa 2). |
+| – | Painel administrativo | `admin/` | Login com MySQL, painel com o usuário logado e CRUD de usuários com foto (Etapas 2 e 3). |
 
 ## Tecnologias
 
@@ -50,7 +50,13 @@ O site permite ao usuário:
 3. Abra o **XAMPP Control Panel** (`C:\xampp\xampp-control.exe`) e clique em **Start** no **Apache**
    (e no **MySQL**, a partir da Etapa 2).
 4. Acesse <http://localhost/duelo-de-rota/>.
-5. (Etapa 2 em diante) Em <http://localhost/phpmyadmin>, importe `database/schema.sql`.
+5. Em <http://localhost/phpmyadmin>, importe `database/schema.sql`. Ele cria o banco `duelo_de_rota`
+   e o primeiro usuário do painel.
+6. Entre no painel em <http://localhost/duelo-de-rota/admin/login.php> com
+   **admin@dueloderota.com** / **admin123** (troque a senha em *Editar meu perfil*).
+
+Se o seu MySQL não usa o padrão do XAMPP (root sem senha), copie `includes/config.local.example.php`
+para `includes/config.local.php` e ajuste. Esse arquivo fica fora do git.
 
 Os links internos se ajustam sozinhos à subpasta do `htdocs` (constante `BASE_URL` em `includes/config.php`),
 então o projeto funciona mesmo se a pasta for renomeada. As imagens de campeões e itens vêm do CDN da Riot,
