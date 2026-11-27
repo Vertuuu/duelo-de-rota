@@ -24,7 +24,7 @@ O site permite ao usuário:
 | # | Página | Arquivo | O que tem |
 |---|--------|---------|-----------|
 | 1 | Home | `index.php` | Vitrine: patch atual, matchups em destaque, chamada para a seleção e para os guias. |
-| 2 | Seleção de matchup | `matchup.php` | Dois seletores (seu campeão x oponente), filtro opcional por rota e botão para o comparativo. |
+| 2 | Seleção de matchup | `matchup.php` | Tela de *draft*: grade de campeões com busca e filtro por rota no centro, seu campeão no painel azul e o oponente no vermelho. |
 | 3 | Comparativo de matchup | `comparativo.php?campeao=Ahri&oponente=Zed` | Win rate, itens mais construídos e de maior vitória, dicas de rota, dificuldade e habilidades/recargas lado a lado. |
 | 4 | Campeões | `campeoes.php` | Catálogo em grade com filtro por rota, classe e nome. |
 | 5 | Perfil do campeão | `campeao.php?id=Ahri` | Habilidades completas, recargas, build padrão, melhores e piores matchups com link para o comparativo. |
@@ -75,8 +75,8 @@ então é preciso estar conectado à internet para vê-las.
 **Comparar dois campeões (a função principal)**
 
 1. Na Home, clique em **Comparar dois campeões**, ou use **Matchups** no menu.
-2. Se quiser, escolha a **rota** (Topo, Selva, Meio, Atirador ou Suporte). A lista mostra só os campeões daquela rota.
-3. Escolha **seu campeão** no quadro azul e o **oponente** no quadro vermelho. O retrato aparece ao escolher.
+2. Se quiser, escolha a **rota** (Topo, Selva, Meio, Atirador ou Suporte). A grade mostra só os campeões daquela rota. A busca filtra pelo nome.
+3. Clique no campeão da grade: ele vai para o **painel azul** (seu campeão) e a vez passa para o **painel vermelho** (oponente). Clique em um painel para trocar a escolha daquele lado. **Aleatório** sorteia entre os campeões visíveis.
 4. Clique em **Ver comparativo**. A página mostra:
    - a **taxa de vitória** do seu campeão contra o oponente, o número de partidas e a dificuldade da matchup;
    - os **itens mais construídos** e os **itens com melhor taxa de vitória** naquele confronto;
@@ -135,7 +135,7 @@ duelo-de-rota/
 │   ├── card-campeao.php       Card do catálogo
 │   ├── card-matchup.php       Card de matchup (Home)
 │   ├── card-guia.php          Card de guia (Home e Guias)
-│   ├── seletor-campeao.php    Campo de escolha de campeão com retrato
+│   ├── draft-lado.php         Painel de um lado do draft (arte e nome do campeão escolhido)
 │   ├── habilidades.php        Passiva + Q/W/E/R com recargas (Perfil e Comparativo)
 │   ├── lista-itens.php        Lista de itens com porcentagem (Comparativo)
 │   └── dificuldade.php        Indicador de dificuldade de 1 a 3

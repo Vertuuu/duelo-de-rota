@@ -56,7 +56,7 @@ require RAIZ . '/includes/header.php';
         </div>
         <div class="container placar__acoes">
             <a href="<?= e(link_comparativo($vermelho['id'], $azul['id'], $rota)) ?>">Inverter os lados</a>
-            <a href="<?= url('matchup.php') ?>">Trocar campeões</a>
+            <a href="<?= url('matchup.php?' . http_build_query(['campeao' => $azul['id'], 'oponente' => $vermelho['id'], 'rota' => $rota])) ?>">Trocar campeões</a>
         </div>
     </section>
 
