@@ -1,7 +1,7 @@
 -- =========================================================
 -- Duelo de Rota — estrutura do banco MySQL (XAMPP)
 -- Importe pelo phpMyAdmin: http://localhost/phpmyadmin > Importar.
--- Etapa 1: só a estrutura planejada. As tabelas passam a ser usadas nas Etapas 2 a 4.
+-- Etapas 2 e 3 em uso (usuarios). As demais tabelas são usadas na Etapa 4.
 -- =========================================================
 
 CREATE DATABASE IF NOT EXISTS duelo_de_rota
@@ -19,6 +19,12 @@ CREATE TABLE IF NOT EXISTS usuarios (
     foto VARCHAR(255) NULL,               -- caminho em uploads/usuarios/
     criado_em DATETIME DEFAULT CURRENT_TIMESTAMP
 );
+
+-- Usuário inicial para o primeiro login no painel (troque a senha depois de entrar).
+-- E-mail: admin@dueloderota.com   Senha: admin123
+-- A senha está gravada com password_hash(); nunca em texto puro.
+INSERT IGNORE INTO usuarios (nome, email, senha) VALUES
+    ('Administrador', 'admin@dueloderota.com', '$2y$10$WeXfO6SFiXArvX2k6s6S9u1Pxuh6XlbDIpIbBTwUD7E6AKLJYUDiC');
 
 -- Etapa 4: mensagens do formulário de contato (sobre.php).
 CREATE TABLE IF NOT EXISTS mensagens (
